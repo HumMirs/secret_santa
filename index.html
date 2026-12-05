@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sevimlilərini seç</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7e9ee;--card:#fff;--ink:#2d1636;--muted:#7a6683;--line:#e6d3dc;--accent:#b8135a;--accent-ink:#fff;--soft:#fbe0ea;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1022;--card:#2a1833;--ink:#f6e8ef;--muted:#b9a3c4;--line:#47305a;--accent:#ff5c9d;--accent-ink:#2d1636;--soft:#3c2249;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:32px 18px 80px}
+h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(34px,7vw,56px);line-height:1.02;margin:12px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--muted);margin:0 0 28px;font-size:17px}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:16px}
+h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:22px;margin:0 0 4px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+input[type=text],input[type=password]{width:100%;font:inherit;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+input:focus-visible,button:focus-visible,label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:500;cursor:pointer;user-select:none}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.dot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{position:relative}
+.tile input{position:absolute;opacity:0;inset:0;cursor:pointer;z-index:2}
+.tile div{border:1.5px solid var(--line);border-radius:16px;padding:12px 8px 10px;text-align:center;font-weight:500;font-size:14px;height:100%}
+.tile svg{width:64px;height:64px;display:block;margin:0 auto 6px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile img{width:100%;height:110px;object-fit:cover;border-radius:10px;display:block;margin-bottom:6px;background:var(--soft)}
+.tile small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.tile input:checked+div{border-color:var(--accent);background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.tile input:focus-visible+div{outline:3px solid var(--accent);outline-offset:2px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:16px;padding:16px 26px;background:var(--accent);color:var(--accent-ink);cursor:pointer;width:100%;font-size:17px}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);width:auto;padding:10px 16px;font-size:14px}
+.msg{margin-top:12px;font-weight:500}
+.err{color:#c62828}
+.foot{text-align:center;margin-top:28px}
+.foot button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+#admin{display:none;position:fixed;inset:0;background:rgba(20,8,26,.6);z-index:10;overflow:auto;padding:20px}
+#admin .box{background:var(--card);border-radius:22px;max-width:980px;margin:0 auto;padding:22px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;min-width:900px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--soft);position:sticky;top:0}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:active{transform:scale(.98)}}
+
+.tile .ph{display:block;position:relative}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Sevimlilərini seç<br><span style="font-weight:500;font-size:.55em;color:var(--muted)">Choose your favorites</span></h1>
+<p class="lead">Bir neçə sürətli sual. Birdən çox variant seçə bilərsən. / A few quick questions. You can pick more than one.</p>
+
+<form id="f" novalidate>
+<section><h2>Adın / Your name</h2><p class="hint">Ad və soyadını yaz. / Write your full name.</p>
+<input type="text" id="name" autocomplete="name" placeholder="Ad Soyad / Full name" required></section>
+
+<section><h2>Bədən ölçün / Clothing size</h2><div class="chips" data-group="size" data-single="1"></div></section>
+<section><h2>Ayaqqabı ölçün / Shoe size</h2><div class="chips" data-group="shoe" data-single="1"></div></section>
+<section><h2>Ayaqqabı tipi / Shoe type</h2><p class="hint">Hansı formada ayaqqabı istəyirsən? / Which shoe style do you want?</p><div class="tiles" id="shoeTiles"></div></section>
+<section><h2>Saat tipi / Watch type</h2><p class="hint">Hansı saatı xoşlayırsan? / Which watch do you like?</p><div class="tiles" id="watchTiles"></div></section>
+<section><h2>Saatın rəngi / Watch color</h2><p class="hint">Hansı rəngli saatı xoşlayırsan? / Which watch color do you like?</p><div class="chips" data-group="watchColor" data-color="1"></div></section>
+<section><h2>Digər aksesuarlar / Other accessories</h2><p class="hint">Hansı aksesuarları xoşlayırsan? / Which accessories do you like?</p><div class="tiles" id="accTiles"></div></section>
+<section><h2>Çanta tipi / Bag type</h2><p class="hint">Hansı çantaları xoşlayırsan? / Which bags do you like?</p><div class="tiles" id="bagTiles"></div></section>
+<section><h2>Çantanın rəngi / Bag color</h2><div class="chips" data-group="bagColor" data-color="1"></div></section>
+<section><h2>Parfum / Perfume</h2><p class="hint">Hansı qoxuları sevirsən? / Which scents do you like?</p><div class="chips" data-group="perfume"></div></section>
+<section><h2>Makiyaj / Makeup</h2><p class="hint">Hansı məhsulları almaq istərdin? / What would you like to get?</p><div class="chips" data-group="makeup"></div></section>
+
+<button class="btn" type="submit" id="send">Göndər / Send</button>
+<div class="msg" id="msg" role="status"></div>
+</form>
+<div class="foot"><button type="button" id="openAdmin">Admin giriş / Admin login</button></div>
+</div>
+
+<div id="admin" role="dialog" aria-modal="true" aria-label="Admin">
+<div class="box">
+<div class="row"><h2 style="margin:0;flex:1">Admin</h2><button class="btn ghost" id="closeAdmin" type="button">Bağla</button></div>
+<div id="login">
+<input type="password" id="pw" placeholder="Parol" autocomplete="current-password">
+<div style="height:10px"></div>
+<button class="btn" id="loginBtn" type="button">Daxil ol</button>
+<div class="msg err" id="aerr"></div>
+</div>
+<div id="data" style="display:none">
+<div class="row"><button class="btn ghost" id="csv" type="button">CSV yüklə</button><span id="count" class="hint" style="margin:0"></span></div>
+<div class="tw"><table id="tbl"></table></div>
+</div>
+</div>
+</div>
+
+<script>
+/* ===== BURANI DƏYİŞ: Google Apps Script "Web app" URL-i ===== */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxcuSD4VPPFzvwFgvhsfS-3WA4udIqFAc2VRJVmrt_FxxSnOUgOq9RpvOTJtZoic_Tgcw/exec";
+/* ============================================================ */
+
+const OPTIONS = {
+  size:["XS","S","M","L","XL","2XL"],
+  shoe:["35","36","37","38","39","40"],
+  colors:[["Black","Qara","#111111"],["White","Ağ","#ffffff"],["Beige","Bej","#d9c3a5"],["Brown","Qəhvəyi","#7a4a2b"],["Red","Qırmızı","#d32f2f"],["Burgundy","Bordo","#6d1030"],["Pink","Çəhrayı","#f48fb1"],["Hot pink","Parlaq çəhrayı","#e91e8c"],["Purple","Bənövşəyi","#7b3fa0"],["Lilac","Lilas","#c9a7e8"],["Navy","Tünd göy","#1a2a5e"],["Blue","Mavi","#2f7de1"],["Light blue","Açıq mavi","#9fd0f5"],["Green","Yaşıl","#2e8b57"],["Olive","Zeytuni","#6b7a2f"],["Yellow","Sarı","#f5c518"],["Orange","Narıncı","#f28c28"],["Grey","Boz","#9e9e9e"],["Gold","Qızılı","#d4af37"],["Silver","Gümüşü","#c0c0c0"]],
+  perfume:[["Floral","Çiçək qoxulu"],["Fruity","Meyvə qoxulu"],["Sweet / Vanilla","Şirin / Vanilli"],["Fresh / Citrus","Təzə / Sitrus"],["Woody","Ağac qoxulu"],["Oriental / Amber","Şərq / Kəhrəba"],["Musk","Müşk"],["Powdery","Pudralı"]],
+  makeup:[["Lipstick","Dodaq boyası"],["Lip gloss","Dodaq parıltısı"],["Mascara","Kirpik tuşu"],["Eyeliner","Göz qələmi"],["Eyeshadow palette","Göz kölgəsi paleti"],["Foundation","Tonal krem"],["Concealer","Konsiler"],["Blush","Allıq"],["Highlighter","Haylayter"],["Powder","Pudra"],["Brow pencil","Qaş qələmi"],["Nail polish","Dırnaq lakı"],["Makeup brushes","Makiyaj fırçaları"]]
+};
+OPTIONS.bagColor=OPTIONS.colors;
+OPTIONS.watchColor=[["Gold","Qızılı","#d4af37"],["Silver","Gümüşü","#c0c0c0"],["Rose gold","Çəhrayı qızılı","#e0a899"],["Black","Qara","#111111"],["White","Ağ","#ffffff"],["Brown","Qəhvəyi","#7a4a2b"],["Beige","Bej","#d9c3a5"],["Pink","Çəhrayı","#f48fb1"],["Blue","Mavi","#2f7de1"],["Navy","Tünd göy","#1a2a5e"],["Green","Yaşıl","#2e8b57"],["Red","Qırmızı","#d32f2f"],["Purple","Bənövşəyi","#7b3fa0"],["Grey","Boz","#9e9e9e"]];
+
+const BAGS=[
+["Shoulder bag","Çiyin çantası","bag-shoulder",'<path d="M20 22c4-14 20-14 24 0"/><path d="M14 26h36l4 28H10z"/><path d="M14 36h36"/>'],
+["Handheld bag","Əl çantası","bag-handheld",'<path d="M22 24c0-10 20-10 20 0"/><rect x="10" y="24" width="44" height="28" rx="6"/><path d="M28 36h8"/>'],
+["Crossbody bag","Çapraz çanta","bag-crossbody",'<path d="M12 8c10 20 30 20 40 0"/><rect x="18" y="30" width="28" height="22" rx="5"/><path d="M18 38h28"/>'],
+["Tote bag","Tote (alış-veriş) çantası","bag-tote",'<path d="M22 22v-6c0-8 20-8 20 0v6"/><path d="M10 22h44l-4 32H14z"/>'],
+["Big bag","Böyük çanta","bag-big",'<path d="M20 20v-6c0-8 24-8 24 0v6"/><path d="M6 20h52l-3 36H9z"/><path d="M6 32h52"/>'],
+["Small bag","Kiçik çanta","bag-small",'<path d="M26 28c0-8 12-8 12 0"/><rect x="16" y="28" width="32" height="22" rx="5"/>'],
+["Mini bag","Mini çanta","bag-mini",'<path d="M26 34c0-6 12-6 12 0"/><rect x="20" y="34" width="24" height="16" rx="4"/>'],
+["Clutch","Klaç","bag-clutch",'<rect x="8" y="24" width="48" height="24" rx="5"/><path d="M8 32l24 8 24-8"/>'],
+["Backpack","Kürək çantası","bag-backpack",'<path d="M24 14c0-6 16-6 16 0"/><rect x="14" y="14" width="36" height="42" rx="12"/><rect x="22" y="36" width="20" height="12" rx="3"/>'],
+["Bucket bag","Vedrə çanta","bag-bucket",'<path d="M20 22c0-10 24-10 24 0"/><path d="M14 22h36l-6 32H20z"/>']
+];
+const WATCHES=[
+["Strap watch","Qayışlı saat","watch-strap",'<circle cx="32" cy="32" r="11"/><path d="M32 25v7l5 3"/><path d="M26 22l1.5-14h9L38 22M26 42l1.5 14h9L38 42"/><path d="M30 14h4M30 50h4"/>'],
+["Chain / metal bracelet watch","Zəncirli / metal qolbaqlı saat","watch-chain",'<circle cx="32" cy="32" r="10"/><path d="M32 25v7l4 3"/><circle cx="20" cy="26" r="2.5"/><circle cx="13" cy="20" r="2.5"/><circle cx="8" cy="13" r="2.5"/><circle cx="44" cy="26" r="2.5"/><circle cx="51" cy="20" r="2.5"/><circle cx="56" cy="13" r="2.5"/><circle cx="20" cy="38" r="2.5"/><circle cx="13" cy="44" r="2.5"/><circle cx="8" cy="51" r="2.5"/><circle cx="44" cy="38" r="2.5"/><circle cx="51" cy="44" r="2.5"/><circle cx="56" cy="51" r="2.5"/>'],
+["Leather band watch","Dəri qayışlı saat","watch-leather",'<rect x="20" y="20" width="24" height="24" rx="5"/><path d="M32 26v6h5"/><path d="M25 20l1-12h12l1 12M25 44l1 12h12l1-12"/><circle cx="32" cy="48" r="1"/><circle cx="32" cy="52" r="1"/>'],
+["Smart watch","Ağıllı saat","watch-smart",'<rect x="19" y="17" width="26" height="30" rx="9"/><path d="M26 28h12M26 35h8"/><path d="M25 17l2-9h10l2 9M25 47l2 9h10l2-9"/>'],
+["Minimalist watch","Minimalist saat","watch-minimal",'<circle cx="32" cy="32" r="13"/><path d="M32 22v10l6 4"/><path d="M27 19l1.5-11h7L37 19M27 45l1.5 11h7L37 45"/>'],
+["Bracelet / cuff watch","Qolbaq tipli saat","watch-cuff",'<ellipse cx="32" cy="32" rx="23" ry="14"/><ellipse cx="32" cy="32" rx="17" ry="9"/><circle cx="32" cy="32" r="5"/><path d="M32 29v3l2 1.5"/>']
+];
+const SHOES=[
+["Sandals","Sandalet","shoe-sandals",'<path d="M6 48h52c0-4-6-6-12-6H18c-6 0-12 2-12 6z"/><path d="M22 42c2-10 8-14 16-14M30 42c0-6 4-10 8-14"/><path d="M14 52h40"/>'],
+["Sneakers","İdman ayaqqabısı (krossovka)","shoe-sneakers",'<path d="M8 44V30l10-2 6 6 14 4c8 2 16 4 18 10v2H8z"/><path d="M8 48h48"/><path d="M20 28l4 6M26 32l4 6"/>'],
+["Heels","Dikdaban","shoe-heels",'<path d="M10 14c0 14 8 24 20 30 8 4 18 4 24 6v4H34c-10 0-18-6-22-16"/><path d="M10 14l4 40"/>'],
+["Ankle boots","Qısa bot","shoe-ankleboots",'<path d="M18 8h16v24l18 8c4 2 6 4 6 8v2H14z"/><path d="M14 52h44"/>'],
+["Knee-high boots","Uzun çəkmə","shoe-kneeboots",'<path d="M20 4h18v30l16 8c4 2 6 4 6 8v2H16z"/><path d="M16 52h44"/><path d="M20 12h18"/>'],
+["Ballet flats","Babet (düztaban)","shoe-flats",'<path d="M6 44c0-6 10-14 22-14 8 0 12 6 22 6 6 0 8 4 8 8v4H6z"/><path d="M26 34l4 4"/>'],
+["Loafers","Mokasin","shoe-loafers",'<path d="M6 42c4-10 16-12 24-8 6 3 14 2 20 4 6 2 8 6 8 10v2H6z"/><path d="M26 36l8-1"/>'],
+["Platform shoes","Platforma ayaqqabı","shoe-platform",'<path d="M8 26c8 0 12 6 22 8 10 2 22 0 24 8v4H8z"/><rect x="8" y="46" width="46" height="8" rx="2"/>'],
+["Wedge shoes","Dolgu topuqlu","shoe-wedge",'<path d="M8 16c6 6 10 16 24 20 8 2 16 2 22 8v10H18L8 16z"/>'],
+["Slippers","Ev başmağı","shoe-slippers",'<path d="M6 48c0-12 10-20 24-20 12 0 24 6 28 16v4H6z"/><path d="M14 40c8-4 18-4 26 2"/>'],
+["Flip-flops","Şlyopka","shoe-flipflops",'<path d="M8 50c0-6 4-10 10-10h30c6 0 8 4 8 10 0 3-3 5-8 5H16c-5 0-8-2-8-5z"/><path d="M30 42V34M30 34l-8 8M30 34l8 8"/>']
+];
+const ACCS=[
+["Necklace","Boyunbağı (zəncir)","acc-necklace",'<path d="M12 10c0 26 40 26 40 0"/><path d="M32 40v6"/><circle cx="32" cy="50" r="4"/>'],
+["Bracelet","Qolbaq","acc-bracelet",'<ellipse cx="32" cy="32" rx="22" ry="16"/><ellipse cx="32" cy="32" rx="16" ry="10"/><circle cx="32" cy="16" r="3"/>'],
+["Earrings","Sırğa","acc-earrings",'<circle cx="20" cy="14" r="3"/><path d="M20 17v12"/><circle cx="20" cy="36" r="7"/><circle cx="44" cy="14" r="3"/><path d="M44 17v12"/><circle cx="44" cy="36" r="7"/>'],
+["Rings","Üzük","acc-ring",'<circle cx="32" cy="38" r="15"/><path d="M26 14h12l4 8H22z"/>'],
+["Sunglasses","Günəş eynəyi","acc-sunglasses",'<rect x="6" y="24" width="22" height="16" rx="7"/><rect x="36" y="24" width="22" height="16" rx="7"/><path d="M28 30h8M6 28l-2-4M58 28l2-4"/>'],
+["Belt","Kəmər","acc-belt",'<rect x="4" y="26" width="56" height="12" rx="3"/><rect x="24" y="22" width="16" height="20" rx="3"/><path d="M32 28v8M48 32h.1M54 32h.1"/>'],
+["Scarf","Şərf","acc-scarf",'<path d="M14 12c14 8 22 8 36 0v14c-14 8-22 8-36 0z"/><path d="M22 28l-4 24h10l2-22M42 28l4 24"/>'],
+["Hair accessories","Saç aksesuarları","acc-hair",'<path d="M20 20c-8-8 4-14 12 0 8-14 20-8 12 0-8 8-16 4-12 0-4 4-12 8-12 0z"/><path d="M28 28l-6 22M36 28l6 22"/>'],
+["Hat / Cap","Papaq / Kepka","acc-hat",'<path d="M14 38c0-16 8-24 18-24s18 8 18 24"/><path d="M8 38h48c0 6-48 6-48 0z"/>'],
+["Gloves","Əlcək","acc-gloves",'<path d="M20 54V30l-4-8 4-2 4 8V12l4-1v18l2-18 4 1v18l2-14 4 2-2 16 8-4 2 4-12 14v10z"/>'],
+["Brooch","Bros","acc-brooch",'<circle cx="32" cy="30" r="12"/><circle cx="32" cy="30" r="5"/><path d="M26 40l-6 16M38 40l6 16"/>'],
+["Wallet","Pul kisəsi / Cüzdan","acc-wallet",'<rect x="8" y="16" width="48" height="34" rx="6"/><path d="M8 26h48"/><rect x="38" y="32" width="18" height="10" rx="4"/><circle cx="44" cy="37" r="1.5"/>'],
+["Choker","Boyuna yapışan zəncir (choker)","acc-choker",'<path d="M10 24c0 14 44 14 44 0"/><path d="M10 24c0 8 44 8 44 0"/><circle cx="32" cy="40" r="3"/>'],
+["Anklet","Topuq zənciri","acc-anklet",'<path d="M18 12v10c0 8 28 8 28 0V12"/><circle cx="22" cy="30" r="2"/><circle cx="32" cy="34" r="2"/><circle cx="42" cy="30" r="2"/><path d="M14 52h36"/>'],
+["Headband","Saç bandı","acc-headband",'<path d="M8 40C8 16 56 16 56 40"/><path d="M8 40c0-4 4-4 4 0M52 40c0-4 4-4 4 0"/><path d="M8 36C8 14 56 14 56 36"/>'],
+["Scrunchie","Saç rezini","acc-scrunchie",'<circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="8"/><path d="M14 24c6 4 6 12 0 16M50 24c-6 4-6 12 0 16"/>'],
+["Hair clips","Saç sancaqları","acc-hairclip",'<rect x="10" y="18" width="44" height="10" rx="5"/><path d="M16 28v6M26 28v6M36 28v6M46 28v6"/><rect x="18" y="42" width="28" height="8" rx="4"/>'],
+["Keychain","Açar asqısı","acc-keychain",'<circle cx="24" cy="14" r="6"/><path d="M24 20v10"/><rect x="14" y="30" width="20" height="22" rx="5"/><path d="M42 36l12 4M42 44l10 8"/>'],
+["Phone case","Telefon qabı","acc-phonecase",'<rect x="18" y="6" width="28" height="52" rx="6"/><circle cx="26" cy="16" r="3"/><circle cx="26" cy="26" r="3"/>'],
+["Umbrella","Çətir","acc-umbrella",'<path d="M6 32C6 12 58 12 58 32c-6-4-10-4-13 0-3-4-7-4-13 0-6-4-10-4-13 0-3-4-7-4-13 0z"/><path d="M32 14V8M32 32v18c0 6-8 6-8 0"/>'],
+["Bow / Tie","Papyon / Qalstuk","acc-bow",'<path d="M32 32L8 18v28zM32 32l24-14v28z"/><rect x="28" y="26" width="8" height="12" rx="2"/>'],
+["Cosmetic bag","Kosmetik çanta","acc-cosmeticbag",'<rect x="8" y="22" width="48" height="26" rx="10"/><path d="M8 32h48"/><path d="M32 22v-6"/>']
+];
+
+let uid=0;
+function chip(group,value,label,color,type){
+  const id="c"+(uid++);
+  const l=document.createElement("label");l.className="chip";
+  l.innerHTML=`<input type="${type}" name="${group}" value="${value}" id="${id}"><span>${color?`<i class="dot" style="background:${color}"></i>`:""}${label}</span>`;
+  return l;
+}
+document.querySelectorAll("[data-group]").forEach(box=>{
+  const g=box.dataset.group, single=!!box.dataset.single, col=!!box.dataset.color;
+  OPTIONS[g].forEach(o=>{
+    if(typeof o==="string") box.appendChild(chip(g,o,o,null,single?"radio":"checkbox"));
+    else if(col) box.appendChild(chip(g,o[0]+" / "+o[1],o[0]+" / "+o[1],o[2],"checkbox"));
+    else box.appendChild(chip(g,o[0]+" / "+o[1],o[0]+" / "+o[1],null,"checkbox"));
+  });
+});
+
+function tiles(el,name,list){
+  list.forEach(([en,az,file,svg])=>{
+    const l=document.createElement("label");l.className="tile";
+    l.innerHTML=`<input type="checkbox" name="${name}" value="${en} / ${az}"><div><span class="ph"></span><svg viewBox="0 0 64 64" aria-hidden="true" style="display:none">${svg}</svg>${en}<small>${az}</small></div>`;
+    const ph=l.querySelector(".ph"), sv=l.querySelector("svg");
+    const img=new Image();img.alt=en;img.loading="lazy";
+    img.addEventListener("load",()=>{ph.appendChild(img)});
+    img.addEventListener("error",()=>{sv.style.display="block"});
+    img.src="img/"+file+".jpg";
+    el.appendChild(l);
+  });
+}
+tiles(document.getElementById("bagTiles"),"bags",BAGS);
+tiles(document.getElementById("watchTiles"),"watch",WATCHES);
+tiles(document.getElementById("accTiles"),"acc",ACCS);
+tiles(document.getElementById("shoeTiles"),"shoeType",SHOES);
+
+const vals=n=>[...document.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value).join(", ");
+const msg=document.getElementById("msg");
+let localRows=[];
+
+document.getElementById("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  msg.className="msg";msg.textContent="";
+  const name=document.getElementById("name").value.trim();
+  if(!name){msg.className="msg err";msg.textContent="Adını yaz. / Please write your name.";document.getElementById("name").focus();return}
+  const data={time:new Date().toLocaleString("az-AZ"),name,size:vals("size"),shoe:vals("shoe"),shoeType:vals("shoeType"),watch:vals("watch"),watchColor:vals("watchColor"),acc:vals("acc"),bags:vals("bags"),bagColor:vals("bagColor"),perfume:vals("perfume"),makeup:vals("makeup")};
+  const btn=document.getElementById("send");btn.disabled=true;
+  try{
+    if(SCRIPT_URL){
+      await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+    }else{localRows.push(data)}
+    msg.textContent="Göndərildi. Təşəkkürlər! / Sent. Thank you!";
+    document.getElementById("f").reset();
+  }catch(err){msg.className="msg err";msg.textContent="Göndərilmədi. İnterneti yoxla və yenidən cəhd et. / Not sent. Check your connection and try again."}
+  btn.disabled=false;
+});
+
+const adm=document.getElementById("admin");
+document.getElementById("openAdmin").onclick=()=>{adm.style.display="block";document.getElementById("pw").focus()};
+document.getElementById("closeAdmin").onclick=()=>{adm.style.display="none"};
+const COLS=[["time","Vaxt"],["name","Ad"],["size","Bədən"],["shoe","Ayaqqabı"],["shoeType","Ayaqqabı tipi"],["watch","Saat"],["watchColor","Saatın rəngi"],["acc","Aksesuar"],["bags","Çanta"],["bagColor","Çanta rəngi"],["perfume","Parfum"],["makeup","Makiyaj"]];
+let rows=[];
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+  document.getElementById("login").style.display="none";
+  document.getElementById("data").style.display="block";
+  document.getElementById("count").textContent=rows.length+" cavab";
+  document.getElementById("tbl").innerHTML="<tr>"+COLS.map(c=>`<th>${c[1]}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+COLS.map(c=>`<td>${esc(r[c[0]])}</td>`).join("")+"</tr>").join("");
+}
+document.getElementById("loginBtn").onclick=async()=>{
+  const pw=document.getElementById("pw").value, er=document.getElementById("aerr");er.textContent="";
+  try{
+    if(SCRIPT_URL){
+      const r=await fetch(SCRIPT_URL+"?pw="+encodeURIComponent(pw));
+      const j=await r.json();
+      if(!j.ok){er.textContent="Parol səhvdir.";return}
+      rows=j.rows;
+    }else{rows=localRows}
+    render();
+  }catch(e){er.textContent="Məlumat yüklənmədi. Script URL-ni yoxla."}
+};
+document.getElementById("pw").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("loginBtn").click()});
+document.getElementById("csv").onclick=()=>{
+  const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';
+  const csv="\ufeff"+[COLS.map(c=>q(c[1])).join(",")].concat(rows.map(r=>COLS.map(c=>q(r[c[0]])).join(","))).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="cavablar.csv";a.click();
+};
+</script>
+</body>
+</html>
